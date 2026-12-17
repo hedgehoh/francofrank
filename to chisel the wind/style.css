@@ -1,0 +1,121 @@
+:root {
+  --text: #000;
+  --muted: rgba(0, 0, 0, 0.4);
+  --bg: #fff;
+  --line: rgba(0, 0, 0, 0.15);
+  --sidebar-width: 22rem;
+  --gap: 2rem;
+}
+
+* { box-sizing: border-box; }
+
+html { height: 100%; }
+
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  display: flex;
+}
+
+a { color: inherit; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+p { margin: 0 0 1.2em; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+/* ---------- Menu à gauche ---------- */
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  height: 100%;
+  overflow-y: auto;
+  padding: 1.5rem var(--gap);
+  border-right: 1px solid var(--line);
+}
+.tagline { margin-bottom: 2rem; }
+
+.sidebar nav li { margin-bottom: 1.2em; }
+.sidebar nav li li { margin: 0.4em 0 0 1rem; }
+
+.sidebar nav a { text-decoration: none; }
+.sidebar nav a:hover { text-decoration: underline; }
+.sidebar nav a[aria-current="page"] { text-decoration: underline; }
+
+/* ---------- Contenu à droite ---------- */
+.content {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  padding: 1.5rem 5vw 4rem var(--gap);
+  outline: none;
+}
+.content > * { max-width: 62rem; }
+
+/* Une seule vue visible à la fois */
+.view { display: none; }
+.view.is-active { display: block; }
+
+.view-title {
+  font-size: 1rem;
+  font-weight: normal;
+  margin: 0 0 0.5rem;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  margin-bottom: 3rem;
+}
+.meta a { color: var(--text); text-decoration: none; }
+
+.intro { max-width: 40rem; margin-top: 2rem; }
+.exhibition-header + .intro { margin-top: 0; }
+.signature { text-align: right; }
+
+/* Liste des expositions */
+.exhibition-list { margin-top: 2rem; }
+.exhibition-list li { margin-bottom: 1.5rem; }
+.exhibition-list a { text-decoration: none; }
+.exhibition-list a:hover { text-decoration: underline; }
+.exhibition-list .dates,
+.exhibition-list .artists { display: block; color: var(--muted); }
+
+/* Œuvres */
+.work { margin-top: 4rem; }
+figure { margin: 0 0 1rem; }
+figure img { display: block; max-width: 100%; height: auto; }
+figcaption, .caption { font-size: 0.85rem; margin-top: 0.5rem; }
+
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--gap);
+  margin-top: 1rem;
+}
+.statement { max-width: 40rem; }
+
+.top { margin-top: 4rem; text-align: right; }
+.top a { text-decoration: none; }
+
+/* ---------- Mobile : menu en haut, contenu dessous ---------- */
+@media (max-width: 800px) {
+  body { flex-direction: column; height: auto; }
+  html { height: auto; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 1.5rem 1.25rem;
+  }
+  .tagline { display: none; }
+  .sidebar nav li { margin-bottom: 0.6em; }
+  .content { height: auto; overflow: visible; padding: 1.5rem 1.25rem 3rem; }
+  .work-grid { grid-template-columns: 1fr; gap: 0.5rem; }
+}
