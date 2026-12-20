@@ -7,26 +7,145 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="column">
-        <p class="georgia">
-            <b>franco:frank</b>
-        </p>
+    <div class="page-layout">
+        <aside class="sidebar">
+            <!-- Titre cliquable (retour accueil) -->
+            <h1 class="site-title">
+                <a href="#home" data-item="home" class="active">franco:frank</a>
+            </h1>
 
-        <p class="georgia">
-            a series of exhibitions between Paris (France) and Nürnberg (Germany)
-            initiating an international dialogue dedicated to students and emerging creation.
-        </p>
+            <p class="description">
+                a series of exhibitions between Paris (France) and Nürnberg (Germany) initiating a international dialogue dedicated to students and emerging creation.
+            </p>
 
-        <p class="georgia">
-            <a href="exhibitions.html">Exhibitions</a><br>
-            <i>&nbsp;&nbsp;<a href="to-chisel-the-wind.html">to chisel the wind-travelling at the speed of sound</a></i> [2026]
-        </p>
+            <!-- Menu Exhibitions -->
+            <h2 class="section-heading">
+                <a href="#exhibitions" data-item="exhibitions">Exhibitions</a>
+            </h2>
+            <ul class="exhibition-list">
+                <li>
+                    <a href="#scrolling-is-serious-business" data-item="scrolling">
+                        <em>scrolling is serious business</em> (Paris, 2026)
+                    </a>
+                </li>
+                <li>
+                    <a href="#to-chisel-the-wind" data-item="chisel">
+                        <em>to chisel the wind-travelling at the speed of sound</em> (Paris, 2026)
+                    </a>
+                </li>
+            </ul>
 
-        <p class="georgia">
-            <a href="information.html">Information</a><br>
-            <a href="mailto:ton@email.com">Email</a><br>
-            <a href="https://www.instagram.com/franco.frank__">Instagram</a>
-        </p>
-    </main>
+            <!-- Menu Correspondance -->
+            <h2 class="section-heading">
+                <a href="#correspondance" data-item="correspondance">Correspondance:Korrespondenz</a>
+            </h2>
+            <ul class="exhibition-list">
+                <li>
+                    <a href="#kati-schubin" data-item="kati">
+                        <em>Kati Schubin</em> (Nürnberg, 2026)
+                    </a>
+                </li>
+                <li>
+                    <a href="#margerie-moussa" data-item="margerie">
+                        <em>Margerie Moussa</em> (Paris, 2026)
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Menu Information -->
+            <p class="info-block">
+                <a href="#information" data-item="information">Information</a>
+            </p>
+
+            <ul class="links-list">
+                <li><a href="mailto:contact@example.com">Email</a></li>
+                <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            </ul>
+        </aside>
+
+        <main class="content-panel" id="content-panel" aria-live="polite">
+
+            <section id="home" class="page active">
+                <p>Sélectionnez une rubrique, une exposition ou une correspondance à gauche pour afficher son contenu.</p>
+            </section>
+
+            <section id="exhibitions" class="page">
+                <h2>Exhibitions</h2>
+                <p>Présentation générale du cycle d'expositions entre Paris et Nürnberg.</p>
+            </section>
+
+            <section id="scrolling" class="page">
+                <h2><em>scrolling is serious business</em> (Paris, 2026)</h2>
+                <p>Texte de présentation, dates, lieu et notes curatoriales pour cette exposition à Paris.</p>
+            </section>
+
+            <section id="chisel" class="page">
+                <h2><em>to chisel the wind-travelling at the speed of sound</em> (Paris, 2026)</h2>
+                <p><em>to chisel the wind-travelling at the speed of sound</em> is the first exhibition of franco:frank featuring the works of Martin Hiltenbrand and Haoru Ye.</p>
+                <p>The title of the exhibition recalls the tension inherent in every beginning: the wonder or disenchantment of feeling that something is coming into being, without yet being fully there. From this in-between state emerges a singular attention to what manifests itself, here and now.</p>
+                <p>The exhibition brings together two practices in which sound occupies a central place. Haoru Ye sculpts sounds—companions of solitude and wanderings to be activated. Their vibrant presence accompanies our crossings. Martin Hiltenbrand breathes life into the echoes of a dawning spring, transforming recorded sound into a reliquary where haunting and the celebration of the invisible intertwine.</p>
+                <p>Emmanuel Roch, co-curator</p>
+            </section>
+
+            <section id="correspondance" class="page">
+                <h2>Correspondance:Korrespondenz</h2>
+                <p>Présentation du programme de correspondances entre artistes de Paris et de Nürnberg.</p>
+            </section>
+
+            <section id="kati" class="page">
+                <h2><em>Kati Schubin</em> (Nürnberg, 2026)</h2>
+                <p>Échange et correspondance avec Kati Schubin à Nürnberg en 2026.</p>
+            </section>
+
+            <section id="margerie" class="page">
+                <h2><em>Margerie Moussa</em> (Paris, 2026)</h2>
+                <p>Margerie Moussa is the first artist to participate in the franco:frank photography cycle <em>correspondance:korrespondenz</em>, an ongoing, ever-changing exhibition sending photographic messages between Paris and Nürnberg.</p>
+                <p>Margerie Moussa sends her photographic messages with a text readable in original French with its translation in English.</p>
+
+                <img src="images/margerie-01.jpg" alt="Photograph by Margerie Moussa, two people standing on a bridge crossing a river" class="margerie-photo">
+
+                <div class="bilingual show-fr">
+                    <p class="lang-switch">
+                        <a href="#" data-lang="en">EN</a> /
+                        <a href="#" data-lang="fr" class="active">FR</a>
+                    </p>
+
+                    <div class="bilingual-columns">
+
+                        <div class="lang lang-fr" lang="fr">
+                            <p><em>La route qui traverse le fleuve</em></p>
+                            <p class="texte-etroit"><em>Sur la route qui traverse le fleuve, il n'y avait qu'une seule voie. Un passage pour les voitures, le même pour les passants. En ville, en plein mois de janvier, rares sont ceux qui s'arrêtent sur la voie qui traverse le fleuve. Le vent crie aux oreilles, le froid crache aux joues. Je photographie en contre-plongée ceux qui ne s'arrêtent pas, il me suffit de lever les yeux. Je ne vois que ce que je vois : le bleu du ciel, la dentelle dessinée par les gardes-corps sur le bleu du ciel, la forme étrangère du lampadaire qui incise le bleu du ciel. Les deux personnages sont au cœur de ma scène mais ils ne jouent aucun rôle, pas même le leur. Leur rencontre sous la lumière d'un projecteur n'est possible qu'à travers mes yeux.</em></p>
+                            <p><em>13 novembre 2026</em></p>
+                        </div>
+
+                        <div class="lang lang-en" lang="en">
+                            <p><em>The road that crosses the river</em></p>
+                            <p class="texte-etroit"><em>On the road that crosses the river, there was only one lane. One passage for cars, the same one for pedestrians. In the city, in the dead of January, only a few people stop on the road that crosses the river. The wind shouts at one's ears, the cold spits on one's cheeks. I photograph from a low angle those who don't stop; I just need to look up. I only see what I see: the blue of the sky, the lace the guardrails draw against the blue of the sky, the foreign shape of the streetlamp incising into the blue of the sky. The two figures are at the heart of my scene, but they play no role, not even their own. Their meeting beneath the light of a spotlight is possible only through my eyes.</em></p>
+                            <p><em>November 13, 2026</em></p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="image-row">
+                    <img src="images/margerie-02.jpg" alt="Description de la première image">
+                    <img src="images/margerie-03.jpg" alt="Description de la deuxième image">
+                    <img src="images/margerie-04.jpg" alt="Description de la troisième image">
+                </div>
+
+                <br>
+                <p>The 16th of December 2026, Kati Schubin answered to Margerie Moussa.</p>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="lightbox" class="lightbox">
+        <button class="lightbox-prev" aria-label="Previous image">←</button>
+        <img id="lightbox-img" src="" alt="">
+        <button class="lightbox-next" aria-label="Next image">→</button>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
