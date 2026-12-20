@@ -204,3 +204,49 @@ html, body {
 .lang-switch a.active {
     text-decoration: underline;
 }
+
+/* Version mobile et petites tablettes */
+@media (max-width: 800px) {
+
+    /* Menu au-dessus, contenu en dessous */
+    .page-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .content-panel {
+        padding: 16px;
+    }
+
+    /* Texte étroit : toute la largeur de l'écran */
+    .texte-etroit {
+        max-width: 100%;
+    }
+
+    /* Textes bilingues : l'un sous l'autre */
+    .bilingual-columns {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    /* Rangée de trois images : empilées */
+    .image-row {
+        flex-direction: column;
+    }
+
+    /* Liens plus faciles à toucher */
+    .sidebar a {
+        display: inline-block;
+        padding: 3px 0;
+    }
+
+    /* Flèches de la lightbox plus petites */
+    .lightbox button {
+        font-size: 1.6rem;
+        padding: 0 8px;
+    }
+}

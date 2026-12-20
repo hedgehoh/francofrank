@@ -88,3 +88,22 @@ document.querySelectorAll('.bilingual').forEach((block) => {
         });
     });
 });
+
+links.forEach((link) => {
+    link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const key = link.dataset.item;
+        const target = document.getElementById(key);
+        if (!target) return;
+
+        links.forEach((l) => l.classList.remove('active'));
+        pages.forEach((p) => p.classList.remove('active'));
+        link.classList.add('active');
+        target.classList.add('active');
+
+        // AJOUT : sur mobile, on descend jusqu'au contenu
+        if (window.matchMedia('(max-width: 800px)').matches) {
+            document.getElementById('content-panel').scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+});
